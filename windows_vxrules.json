@@ -1,0 +1,79 @@
+[
+  {
+    "id": "VX-WIN-001",
+    "name": "PowerShell Encoded Command",
+    "description": "PowerShell was launched with an encoded command argument. Investigate the decoded command and process ancestry.",
+    "category": "process",
+    "event_type": "process_started",
+    "executable_contains": "powershell.exe",
+    "command_line_contains": "-enc",
+    "parent_process_name_contains": null,
+    "severity": "high"
+  },
+  {
+    "id": "VX-WIN-002",
+    "name": "PowerShell DownloadString Execution",
+    "description": "PowerShell command line contains DownloadString, which can indicate remote script retrieval.",
+    "category": "process",
+    "event_type": "process_started",
+    "executable_contains": "powershell.exe",
+    "command_line_contains": "DownloadString",
+    "parent_process_name_contains": null,
+    "severity": "high"
+  },
+  {
+    "id": "VX-WIN-003",
+    "name": "PowerShell Base64 Decoding",
+    "description": "PowerShell command line contains FromBase64String. Investigate possible encoded payload execution.",
+    "category": "process",
+    "event_type": "process_started",
+    "executable_contains": "powershell.exe",
+    "command_line_contains": "FromBase64String",
+    "parent_process_name_contains": null,
+    "severity": "medium"
+  },
+  {
+    "id": "VX-WIN-004",
+    "name": "Certutil Download Utility",
+    "description": "Certutil was launched with URL cache functionality. Investigate possible payload downloading.",
+    "category": "process",
+    "event_type": "process_started",
+    "executable_contains": "certutil.exe",
+    "command_line_contains": "-urlcache",
+    "parent_process_name_contains": null,
+    "severity": "high"
+  },
+  {
+    "id": "VX-WIN-005",
+    "name": "BITSAdmin Transfer Utility",
+    "description": "BITSAdmin was launched with a transfer operation. Review the remote source and destination.",
+    "category": "process",
+    "event_type": "process_started",
+    "executable_contains": "bitsadmin.exe",
+    "command_line_contains": "/transfer",
+    "parent_process_name_contains": null,
+    "severity": "medium"
+  },
+  {
+    "id": "VX-WIN-006",
+    "name": "Suspicious Rundll32 Execution",
+    "description": "Rundll32 was launched. Investigate its command line, DLL path, and parent process.",
+    "category": "process",
+    "event_type": "process_started",
+    "executable_contains": "rundll32.exe",
+    "command_line_contains": null,
+    "parent_process_name_contains": null,
+    "severity": "medium"
+  },
+  {
+    "id": "VX-WIN-007",
+    "name": "Suspicious Regsvr32 Execution",
+    "description": "Regsvr32 was launched. Review the DLL or script target and process ancestry.",
+    "category": "process",
+    "event_type": "process_started",
+    "executable_contains": "regsvr32.exe",
+    "command_line_contains": null,
+    "parent_process_name_contains": null,
+    "severity": "medium"
+  }
+]

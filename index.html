@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080a09">
+    <title>evaVx | Security Operations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="authScreen" class="auth-screen">
+        <div class="auth-layout">
+            <div class="auth-brand">
+                <div class="auth-logo">V</div>
+                <div class="auth-wordmark">eva<span>Vx</span></div>
+                <div class="auth-tagline">UNIFIED CYBERSECURITY INTELLIGENCE</div>
+                <div class="auth-divider"></div>
+                <h1>See threats.<br><span>Understand them.</span></h1>
+                <p>Security operations, endpoint intelligence and incident analysis in one environment.</p>
+                <div class="auth-system-status"><i></i> LOCAL SECURITY PLATFORM</div>
+            </div>
+
+            <div class="auth-card">
+                <div class="auth-card-top">
+                    <span class="eyebrow">EVAVX / IDENTITY ACCESS</span>
+                    <span class="auth-build">BUILD 0.1.0</span>
+                </div>
+
+                <div id="signinPanel" class="auth-panel">
+                    <h2>Welcome back</h2>
+                    <p class="auth-subtitle">Authenticate to access your security environment.</p>
+                    <label for="loginUser">USERNAME OR EMAIL</label>
+                    <input id="loginUser" autocomplete="username" placeholder="Your username or email">
+                    <label for="loginPassword">PASSWORD</label>
+                    <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password">
+                    <button id="loginBtn" class="auth-submit">Sign in <span>↗</span></button>
+                    <button id="forgotLink" class="auth-link" type="button">Forgot password?</button>
+                    <div class="auth-switch">New to evaVx? <button id="showRegister" type="button">Create account</button></div>
+                </div>
+
+                <div id="registerPanel" class="auth-panel" hidden>
+                    <h2>Create account</h2>
+                    <p class="auth-subtitle">Register an operator identity. Email verification is required.</p>
+                    <label for="registerUser">USERNAME</label>
+                    <input id="registerUser" autocomplete="username" placeholder="Choose a username" maxlength="64">
+                    <label for="registerEmail">EMAIL ADDRESS</label>
+                    <input id="registerEmail" type="email" autocomplete="email" placeholder="you@example.com">
+                    <label for="registerPassword">PASSWORD</label>
+                    <input id="registerPassword" type="password" autocomplete="new-password" placeholder="At least 14 characters">
+                    <label for="registerConfirm">CONFIRM PASSWORD</label>
+                    <input id="registerConfirm" type="password" autocomplete="new-password" placeholder="Enter password again">
+                    <button id="registerBtn" class="auth-submit">Create account <span>↗</span></button>
+                    <button id="resendVerificationBtn" class="auth-link" type="button">Resend verification link</button>
+                    <div class="auth-switch">Already registered? <button id="showSignin" type="button">Sign in</button></div>
+                </div>
+
+                <div id="forgotPanel" class="auth-panel" hidden>
+                    <h2>Reset password</h2>
+                    <p class="auth-subtitle">Enter your registered email address. If the account is eligible, you'll receive a reset link.</p>
+                    <label for="forgotEmail">EMAIL ADDRESS</label>
+                    <input id="forgotEmail" type="email" autocomplete="email" placeholder="you@example.com">
+                    <button id="forgotBtn" class="auth-submit">Send reset link <span>↗</span></button>
+                    <div class="auth-switch"><button id="forgotBack" type="button">Back to sign in</button></div>
+                </div>
+
+                <div id="resetPanel" class="auth-panel" hidden>
+                    <h2>Choose a new password</h2>
+                    <p class="auth-subtitle">Use a strong password with at least 14 characters.</p>
+                    <label for="newPassword">NEW PASSWORD</label>
+                    <input id="newPassword" type="password" autocomplete="new-password" placeholder="New password">
+                    <label for="confirmNewPassword">CONFIRM PASSWORD</label>
+                    <input id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Repeat new password">
+                    <button id="resetBtn" class="auth-submit">Update password <span>↗</span></button>
+                    <div class="auth-switch"><button id="resetBack" type="button">Back to sign in</button></div>
+                </div>
+
+                <a id="devVerificationLink" class="auth-link" hidden></a>
+                <div id="authMessage" class="auth-message" role="status" aria-live="polite">Awaiting authentication.</div>
+                <div class="auth-card-footer">PROTECTED ACCESS · EVAVX SECURITY CORE</div>
+            </div>
+        </div>
+    </section>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-symbol">V</div>
+            <div class="brand-name">eva<span>Vx</span>
+                <small>CYBER DEFENSE SYSTEM</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav>
+            <a class="active" href="#overview"><span>◈</span> Overview</a>
+            <a href="#events"><span>▤</span> Event stream</a>
+            <a href="#processes"><span>⌘</span> Process intelligence</a>
+            <a href="#alerts"><span>⚑</span> Threat detection</a>
+            <a href="#brain"><span>◇</span> BRAIN analysis</a>
+            <a href="#timeline"><span>◷</span> Forensics</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="side-indicator"><i></i> CORE SERVICES</div>
+            <div class="version">EVAVX / BUILD 0.1.0</div>
+            <div class="version">LOCAL ENVIRONMENT</div>
+        </div>
+    </aside>
+
+    <main>
+        <header class="topbar">
+            <div>
+                <div class="eyebrow">SECURITY OPERATIONS CENTER / LOCAL INSTANCE</div>
+                <h1>Command <span>Overview</span></h1>
+                <p>Endpoint intelligence, threat detection and incident visibility.</p>
+            </div>
+            <div class="topbar-right">
+                <div class="connection"><i></i> API CONSOLE</div>
+                <div class="operator-chip">
+                    <span class="operator-dot">V</span>
+                    <span id="operatorIdentity">AUTHENTICATED OPERATOR</span>
+                </div>
+                <button id="logoutBtn" class="logout-btn" type="button">Sign out ↗</button>
+            </div>
+        </header>
+        <div id="dashboardMessage" class="dashboard-message" role="status" aria-live="polite">
+            Sign in to access your security environment.
+        </div>
+
+        <section id="overview" class="overview-section">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">01 / SYSTEM TELEMETRY</div>
+                    <h2>Environment summary</h2>
+                </div>
+                <span class="live-label"><i></i> LIVE DATA WHEN CONNECTED</span>
+            </div>
+
+            <div class="stats">
+                <article class="metric">
+                    <div class="metric-top"><label>EVENT RECORDS</label><span>EVT</span></div>
+                    <strong id="totalEvents">0</strong>
+                    <small>Collected telemetry</small>
+                </article>
+                <article class="metric">
+                    <div class="metric-top"><label>DETECTION ALERTS</label><span>ALT</span></div>
+                    <strong id="totalAlerts">0</strong>
+                    <small>Detection matches</small>
+                </article>
+                <article class="metric metric-danger">
+                    <div class="metric-top"><label>HIGH / CRITICAL</label><span>PRI</span></div>
+                    <strong id="highAlerts">0</strong>
+                    <small>Priority incidents</small>
+                </article>
+                <article class="metric">
+                    <div class="metric-top"><label>FORENSIC RECORDS</label><span>FRX</span></div>
+                    <strong id="timelineCount">0</strong>
+                    <small>Timeline entries</small>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel" id="alerts">
+            <div class="panel-heading">
+                <div>
+                    <div class="eyebrow">02 / DETECTION ENGINE</div>
+                    <h2>Threat intelligence feed</h2>
+                    <p>Security rules and matched activity</p>
+                </div>
+                <select id="alertSeverity" class="search">
+                    <option value="all">All severities</option>
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr>
+                        <th>OCCURRED</th><th>DETECTION RULE</th>
+                        <th>HOST</th><th>SEVERITY</th><th>DESCRIPTION</th>
+                    </tr></thead>
+                    <tbody id="alertRows">
+                        <tr><td colspan="5">Awaiting data.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel" id="events">
+            <div class="panel-heading">
+                <div>
+                    <div class="eyebrow">03 / ENDPOINT TELEMETRY</div>
+                    <h2>Event stream</h2>
+                    <p>Collected endpoint activity and system events</p>
+                </div>
+                <div class="filters">
+                    <input id="eventSearch" class="search" placeholder="Search records...">
+                    <select id="eventSeverity" class="search">
+                        <option value="all">All severities</option>
+                        <option value="critical">Critical</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                        <option value="informational">Informational</option>
+                    </select>
+                    <select id="eventCategory" class="search">
+                        <option value="all">All categories</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr>
+                        <th>TIMESTAMP</th><th>HOST</th><th>CATEGORY</th>
+                        <th>EVENT TYPE</th><th>SEVERITY</th>
+                    </tr></thead>
+                    <tbody id="eventRows">
+                        <tr><td colspan="5">Awaiting data.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel" id="processes">
+            <div class="panel-heading">
+                <div>
+                    <div class="eyebrow">04 / EXECUTION INTELLIGENCE</div>
+                    <h2>Process intelligence</h2>
+                    <p>Observed process instances and execution metadata</p>
+                </div>
+                <input id="processSearch" class="search" placeholder="Find process...">
+            </div>
+            <div class="process-summary">
+                <span>INSTANCES <strong id="processCount">0</strong></span>
+                <span class="green-text">RUNNING <strong id="runningCount">0</strong></span>
+                <span>TERMINATED <strong id="terminatedCount">0</strong></span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr>
+                        <th>HOST</th><th>PID</th><th>PARENT</th>
+                        <th>EXECUTABLE</th><th>SHA-256</th><th>STATE</th>
+                    </tr></thead>
+                    <tbody id="processRows">
+                        <tr><td colspan="6">Login to retrieve process data.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel brain-panel" id="brain">
+            <div class="panel-heading">
+                <div>
+                    <div class="eyebrow">05 / ANALYTICAL ENGINE</div>
+                    <h2>evaVx BRAIN</h2>
+                    <p>Incident interpretation and evidence-based recommendations</p>
+                </div>
+                <span class="brain-mark">B / 01</span>
+            </div>
+            <div class="stats brain-stats">
+                <article class="metric"><label>ANALYZED EVENTS</label><strong id="brainEvents">0</strong></article>
+                <article class="metric"><label>ANALYZED ALERTS</label><strong id="brainAlerts">0</strong></article>
+                <article class="metric metric-danger"><label>CRITICAL ALERTS</label><strong id="brainCritical">0</strong></article>
+                <article class="metric"><label>IOC MATCHES</label><strong id="brainIocs">0</strong></article>
+            </div>
+            <div class="analysis-grid">
+                <div class="analysis-block">
+                    <div class="eyebrow">ANALYSIS / FINDINGS</div>
+                    <ul id="brainFindings"><li>Waiting for analysis...</li></ul>
+                </div>
+                <div class="analysis-block">
+                    <div class="eyebrow">RESPONSE / RECOMMENDATIONS</div>
+                    <ul id="brainRecommendations"><li>Waiting for analysis...</li></ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" id="timeline">
+            <div class="panel-heading">
+                <div>
+                    <div class="eyebrow">06 / DIGITAL FORENSICS</div>
+                    <h2>Incident timeline</h2>
+                    <p>Chronological evidence and forensic records</p>
+                </div>
+            </div>
+            <div id="timelineRows" class="timeline-list">No timeline loaded.</div>
+        </section>
+
+        <footer>
+            <span>evaVx</span> / UNIFIED CYBERSECURITY INTELLIGENCE
+            <span class="footer-right">LOCAL CONSOLE · BUILD 0.1.0</span>
+        </footer>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

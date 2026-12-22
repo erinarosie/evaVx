@@ -1,0 +1,37 @@
+/target/
+.env
+*.log
+
+*.save
+
+# Generated runtime and simulation data
+/data/auto_test/
+/data/dedup_test/
+/data/demo/
+/data/events.jsonl
+/data/linux_agent/
+/data/live/
+/data/network/
+/data/simulation/
+/data/unified/
+/data/windows_sim/
+
+# Runtime data and local backups
+backups/
+data/audit/
+data/auth/
+data/evavx.db
+.env.*
+!.env.example
+
+# Editor and temporary backups
+*.backup
+*.auth-backup
+*~
+
+# Published Windows release assets
+
+
+# Local development backups
+*.bak
+*.before-*

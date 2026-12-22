@@ -1,0 +1,65 @@
+[
+  {
+    "id": "VX-LNX-001",
+    "name": "Netcat Process Detected",
+    "description": "A process executable containing nc was observed.",
+    "category": "process",
+    "event_type": "process_observed",
+    "executable_contains": "nc",
+    "command_line_contains": null,
+    "severity": "high"
+  },
+  {
+    "id": "VX-LNX-002",
+    "name": "Suspicious Download Utility",
+    "description": "A curl process was observed.",
+    "category": "process",
+    "event_type": "process_observed",
+    "executable_contains": "curl",
+    "command_line_contains": null,
+    "severity": "medium"
+  },
+  {
+    "id": "VX-LNX-003",
+    "name": "Python Interpreter Observed",
+    "description": "A Python interpreter process was observed.",
+    "category": "process",
+    "event_type": "process_observed",
+    "executable_contains": "python",
+    "command_line_contains": null,
+    "severity": "low"
+  },
+  {
+    "id": "VX-LNX-004",
+    "name": "Shell Spawned by Web Service",
+    "description": "A shell process was launched by a web service process. Investigate the execution chain.",
+    "category": "process",
+    "event_type": null,
+    "executable_contains": "sh",
+    "command_line_contains": null,
+    "parent_process_name_contains": "apache",
+    "severity": "high"
+  },
+  {
+    "id": "VX-LNX-005",
+    "name": "Python Spawned by Web Service",
+    "description": "A Python interpreter was launched by a web service process.",
+    "category": "process",
+    "event_type": null,
+    "executable_contains": "python",
+    "command_line_contains": null,
+    "parent_process_name_contains": "apache",
+    "severity": "high"
+  },
+  {
+    "id": "VX-LNX-006",
+    "name": "Shell Spawned by SSH",
+    "description": "A shell process was launched by an SSH daemon. Review the session and command history.",
+    "category": "process",
+    "event_type": null,
+    "executable_contains": "sh",
+    "command_line_contains": null,
+    "parent_process_name_contains": "sshd",
+    "severity": "medium"
+  }
+]

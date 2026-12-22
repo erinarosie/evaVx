@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "event_id": "evavx-demo-001",
+  "timestamp": "2026-12-18T12:00:00Z",
+  "hostname": "kali-lab",
+  "platform": "linux",
+  "category": "process",
+  "event_type": "process_created",
+  "severity": "informational",
+  "username": "tester",
+  "process": {
+    "pid": 1234,
+    "parent_pid": 1000,
+    "executable": "/usr/bin/test",
+    "command_line": "test --run",
+    "sha256": null
+  },
+  "source": "manual_test",
+  "details": {
+    "description": "Synthetic event for evaVx pipeline testing"
+  }
+}

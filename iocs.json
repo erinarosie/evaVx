@@ -1,0 +1,23 @@
+[
+  {
+    "id": "IOC-001",
+    "type": "sha256",
+    "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "description": "Demonstration hash for an empty file",
+    "severity": "low"
+  },
+  {
+    "id": "IOC-002",
+    "type": "ip",
+    "value": "198.51.100.10",
+    "description": "Reserved documentation IP used for testing",
+    "severity": "medium"
+  },
+  {
+    "id": "IOC-003",
+    "type": "domain",
+    "value": "example.invalid",
+    "description": "Reserved invalid domain used for testing",
+    "severity": "low"
+  }
+]
